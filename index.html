@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>hackvip.ork</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#040816;
+      --bg2:#0a1228;
+      --bg3:#101a36;
+      --card:rgba(255,255,255,.07);
+      --line:rgba(255,255,255,.09);
+      --text:#f8fafc;
+      --muted:#9fb0c7;
+      --primary:#60a5fa;
+      --primary2:#22c55e;
+      --primary3:#a855f7;
+      --danger:#fb7185;
+      --warning:#fbbf24;
+      --shadow:0 24px 70px rgba(0,0,0,.38);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:'Be Vietnam Pro',Arial,sans-serif;
+      color:var(--text);
+      min-height:100vh;
+      background:
+        radial-gradient(circle at 10% 10%, rgba(96,165,250,.20), transparent 22%),
+        radial-gradient(circle at 90% 10%, rgba(168,85,247,.16), transparent 22%),
+        radial-gradient(circle at 50% 80%, rgba(34,197,94,.12), transparent 18%),
+        linear-gradient(140deg, var(--bg) 0%, var(--bg2) 45%, var(--bg3) 100%);
+      overflow-x:hidden;
+    }
+    body::before,
+    body::after{
+      content:'';
+      position:fixed;
+      inset:auto;
+      width:340px;
+      height:340px;
+      border-radius:50%;
+      filter:blur(90px);
+      z-index:-1;
+      opacity:.35;
+    }
+    body::before{
+      top:-100px; left:-80px;
+      background:#3b82f6;
+    }
+    body::after{
+      right:-100px; bottom:-80px;
+      background:#7c3aed;
+    }
+    a{text-decoration:none;color:inherit}
+    button,input,select,textarea{font:inherit}
+    .container{max-width:1260px;margin:0 auto;padding:0 16px}
+    header{
+      position:sticky;top:0;z-index:1000;
+      background:rgba(4,8,22,.76);
+      backdrop-filter:blur(16px);
+      border-bottom:1px solid var(--line);
+    }
+    .topbar{
+      display:flex;justify-content:space-between;align-items:center;gap:16px;
+      padding:18px 0 14px;flex-wrap:wrap;
+    }
+    .brand-badge{
+      display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;
+      background:linear-gradient(135deg, rgba(96,165,250,.18), rgba(168,85,247,.16));
+      color:#e0ecff;border:1px solid rgba(255,255,255,.08);font-size:12px;font-weight:800;letter-spacing:.4px;
+    }
+    .brand h1{margin:10px 0 4px;font-size:34px;line-height:1.05}
+    .brand p{margin:0;color:var(--muted)}
+    .user-box{
+      min-width:270px;
+      background:linear-gradient(135deg,rgba(96,165,250,.14),rgba(34,197,94,.08));
+      border:1px solid rgba(255,255,255,.09);
+      padding:14px 16px;border-radius:18px;box-shadow:var(--shadow)
+    }
+    .user-box .small{font-size:13px;color:#d6e2ee}
+    .user-box .money{font-size:20px;font-weight:800;color:#bbf7d0;margin-top:6px}
+    nav{
+  display:flex;
+  flex-wrap:wrap;
+  gap:5px;
+  padding:0 0 6px;
+}
+
+nav button{
+  border:1px solid rgba(255,255,255,.08);
+  background:rgba(255,255,255,.05);
+  color:#fff;
+  padding:6px 10px;
+  border-radius:8px;
+  cursor:pointer;
+  font-weight:600;
+  font-size:13px;
+  transition:.22s ease;
+}
+    nav button:hover, nav button.active{
+      background:#fff;color:#081120;transform:translateY(-1px);
+      box-shadow:0 10px 30px rgba(255,255,255,.12);
+    }
+    .notice{
+      display:none;margin:22px 0 6px;padding:15px 16px;border-radius:16px;
+      background:rgba(34,197,94,.12);border:1px solid rgba(34,197,94,.24);color:#dcfce7;box-shadow:var(--shadow)
+    }
+    .section{display:none;padding:24px 0 46px}
+    .section.active{display:block}
+    .hero{display:grid;grid-template-columns:1.14fr .86fr;gap:20px;align-items:stretch}
+    .hero-main,.card,.panel,.product-card,.glass{
+      background:linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.05));
+      border:1px solid var(--line);border-radius:28px;box-shadow:var(--shadow)
+    }
+    .hero-main{padding:36px;position:relative;overflow:hidden}
+    .hero-main::after{
+      content:'';position:absolute;right:-80px;top:-80px;width:220px;height:220px;border-radius:50%;
+      background:radial-gradient(circle, rgba(96,165,250,.28), transparent 70%);
+      pointer-events:none;
+    }
+    .hero-main h2{font-size:50px;line-height:1.05;margin:14px 0 14px;max-width:720px}
+    .hero-main p{color:#d7e0ea;line-height:1.7;font-size:16px;max-width:720px}
+    .hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+    .btn{
+      border:0;border-radius:16px;padding:13px 18px;cursor:pointer;font-weight:800;letter-spacing:.1px;transition:.2s ease
+    }
+    .btn:hover{transform:translateY(-1px)}
+    .btn-primary{background:#fff;color:#07111f}
+    .btn-green{background:linear-gradient(135deg,#22c55e,#16a34a);color:#052e16}
+    .btn-blue{background:linear-gradient(135deg,#60a5fa,#3b82f6);color:#eff6ff}
+    .btn-dark{background:rgba(255,255,255,.07);color:#fff;border:1px solid rgba(255,255,255,.08)}
+    .btn-danger{background:rgba(244,63,94,.14);color:#fecdd3;border:1px solid rgba(244,63,94,.18)}
+    .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+    .stat{padding:22px;position:relative;overflow:hidden}
+    .stat::before{
+      content:'';position:absolute;right:-18px;bottom:-18px;width:70px;height:70px;border-radius:50%;
+      background:radial-gradient(circle, rgba(96,165,250,.24), transparent 70%);
+    }
+    .stat .label{font-size:13px;color:var(--muted)}
+    .stat .value{font-size:32px;font-weight:800;margin-top:10px}
+    .grid-2{display:grid;grid-template-columns:1.42fr .82fr;gap:20px}
+    .grid-admin,.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+    .panel{padding:22px}
+    .panel h2,.panel h3{margin-top:0}
+    .tools{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+    input,select,textarea{
+      width:100%;padding:14px 15px;border-radius:14px;border:1px solid rgba(255,255,255,.08);
+      background:rgba(4,10,21,.72);color:#fff;outline:none
+    }
+    input:focus,select:focus,textarea:focus{border-color:rgba(96,165,250,.6);box-shadow:0 0 0 4px rgba(96,165,250,.12)}
+    textarea{resize:vertical}
+    .products{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .product-card{padding:18px;position:relative;overflow:hidden}
+    .product-card::after{
+      content:'';position:absolute;inset:auto -35px -35px auto;width:110px;height:110px;border-radius:50%;
+      background:radial-gradient(circle, rgba(168,85,247,.15), transparent 70%);
+    }
+    .product-card h3{margin:12px 0 8px;font-size:20px}
+    .product-card p{color:#d5dde7;min-height:48px;line-height:1.55}
+    .badge{display:inline-flex;align-items:center;padding:7px 11px;border-radius:999px;background:rgba(168,85,247,.16);border:1px solid rgba(168,85,247,.2);font-size:12px;font-weight:700;color:#eadcff}
+    .duration{font-size:13px;color:#9fb2c7;margin-top:10px}
+    .price{font-size:27px;font-weight:800;color:#86efac;margin:12px 0 14px}
+    .cart-item,.order-item,.deposit-item,.admin-item,.history-item,.guide-step,.video-item{
+      background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:16px
+    }
+    .qty-box{display:flex;align-items:center;gap:8px;margin-top:10px}
+    .qty-box button{width:34px;height:34px;border:0;border-radius:10px;background:rgba(255,255,255,.08);color:#fff;cursor:pointer}
+    .muted{color:var(--muted);font-size:13px}
+    .row{display:flex;gap:14px;flex-wrap:wrap}.row>div{flex:1;min-width:180px}
+    .list{display:grid;gap:14px}
+    .key{
+      display:block;margin-top:10px;padding:11px 12px;border-radius:12px;background:rgba(34,197,94,.12);
+      border:1px solid rgba(34,197,94,.18);color:#d9f99d;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;word-break:break-all
+    }
+    .status{display:inline-block;padding:7px 11px;border-radius:999px;font-size:12px;font-weight:800;margin-top:9px}
+    .warning{background:rgba(251,191,36,.14);color:#fde68a;border:1px solid rgba(251,191,36,.2)}
+    .success{background:rgba(34,197,94,.14);color:#bbf7d0;border:1px solid rgba(34,197,94,.2)}
+    .danger{background:rgba(251,113,133,.14);color:#fecdd3;border:1px solid rgba(251,113,133,.2)}
+    .empty{padding:24px;border-radius:18px;background:rgba(255,255,255,.03);border:1px dashed rgba(255,255,255,.08);color:#a6b4c4;text-align:center}
+    .table-like{display:grid;gap:12px}
+    .highlight{
+      background:linear-gradient(135deg,rgba(96,165,250,.14),rgba(34,197,94,.08));
+      border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:16px
+    }
+    .guide-grid,.video-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    .guide-step h3,.video-item h3{margin:0 0 8px}
+    .guide-step ul{margin:8px 0 0 18px;padding:0;color:#d8e3ef;line-height:1.7}
+    .video-frame{
+      width:100%;aspect-ratio:16/9;border:0;border-radius:16px;background:#000;margin-top:12px
+    }
+    .footer-note{margin-top:20px;font-size:13px;color:#9aa8b7}
+    @media (max-width: 1040px){
+      .hero,.grid-2,.grid-admin,.contact-grid,.guide-grid,.video-grid{grid-template-columns:1fr}
+      .products{grid-template-columns:repeat(2,1fr)}
+    }
+    @media (max-width: 680px){
+      .products,.stats{grid-template-columns:1fr}
+      .hero-main h2{font-size:35px}
+      .brand h1{font-size:27px}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="topbar">
+        <div class="brand">
+          <div class="brand-badge">PREMIUM DIGITAL STORE</div>
+          <h1>VŨ QUỐC KHÁNH Premium Store</h1>
+          <p>Chào Mừng Bạn đén với website của chúng tôi , nơi mà sản phẩm hack uy tính an toàn nhất , giúp bạn có trải nghiệm tốt nhất </p>
+        </div>
+        <div class="user-box">
+          <div class="small" id="userInfoTop">Chưa đăng nhập</div>
+          <div class="money" id="userInfoMoney">Số dư: 0đ</div>
+        </div>
+      </div>
+      <nav id="menu"></nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="notice" id="notice"></div>
+
+    <section id="home" class="section active">
+      <div class="hero">
+        <div class="hero-main">
+          <div class="brand-badge">Xin Chào </div>
+          <h2>Chào Mừng Bạn Đến với website của VŨ Quốc Khánh</h2>
+          <p>
+            Nơi bán Những loại hack vip hack antiban <b</b> và <b>Cung cấp những loại menu các loại file xịn </b>
+          <div class="hero-actions">
+            <button class="btn btn-primary" onclick="showSection('shop')">Xem sản phẩm</button>
+            <button class="btn btn-blue" onclick="showSection('guide')">Xem hướng dẫn cài</button>
+          </div>
+        </div>
+        <div class="stats">
+          <div class="card stat"><div class="label">Sản phẩm</div><div class="value" id="statProducts">0</div></div>
+          <div class="card stat"><div class="label">Người dùng</div><div class="value" id="statUsers">0</div></div>
+          <div class="card stat"><div class="label">Đơn hàng</div><div class="value" id="statOrders">0</div></div>
+          <div class="card stat"><div class="label">Yêu cầu nạp</div><div class="value" id="statDeposits">0</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="shop" class="section">
+      <div class="grid-2">
+        <div class="panel">
+          <h2>Danh sách sản phẩm</h2>
+          <div class="tools">
+            <div style="flex:2;min-width:220px"><input id="searchInput" placeholder="Tìm theo tên sản phẩm..." oninput="renderProducts()"></div>
+            <div style="flex:1;min-width:180px"><select id="categoryFilter" onchange="renderProducts()"></select></div>
+          </div>
+          <div class="products" id="productsList"></div>
+        </div>
+        <div class="panel">
+          <h2>Giỏ hàng nhanh</h2>
+          <div id="cartQuickList"></div>
+          <div class="highlight" style="margin-top:16px">
+            <div class="muted">Tổng thanh toán</div>
+            <div class="price" id="cartTotal">0đ</div>
+            <div class="row">
+              <div><button class="btn btn-dark" style="width:100%" onclick="showSection('cart')">Xem giỏ hàng</button></div>
+              <div><button class="btn btn-green" style="width:100%" onclick="checkout()">Thanh toán</button></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="cart" class="section">
+      <div class="panel">
+        <h2>Chi tiết giỏ hàng</h2>
+        <div id="cartPageList"></div>
+      </div>
+    </section>
+
+    <section id="wallet" class="section">
+      <div class="grid-admin">
+        <div class="panel">
+          <h2>Nạp tiền</h2>
+          <div class="highlight">
+            <p>Ngân hàng: <b>Tp Bank </b></p>
+            <p>Chủ tài khoản: <b>VU QUOC KHANH</b></p>
+            <p>Số tài khoản: <b>99999943210</b></p>
+            <p>Nội dung chuyển khoản: <b id="transferContent">NAPTIEN TEN_TAI_KHOAN</b></p>
+          </div>
+          <p class="footer-note">Bản này là mô phỏng. Muốn nhận tiền tự động thật thì cần backend + database + cổng thanh toán hợp pháp.</p>
+        </div>
+        <div class="panel">
+          <h2>Tạo yêu cầu nạp tiền</h2>
+          <form onsubmit="createDeposit(event)">
+            <input id="depositAmount" type="number" value="50000" placeholder="Số tiền nạp">
+            <input id="depositNote" placeholder="Ghi chú chuyển khoản">
+            <button class="btn btn-green" type="submit">Gửi yêu cầu nạp</button>
+          </form>
+          <h3 style="margin-top:20px">Lịch sử nạp tiền</h3>
+          <div class="list" id="myDepositsList"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="orders" class="section">
+      <div class="panel">
+        <h2>Đơn hàng hiện tại</h2>
+        <div class="list" id="ordersList"></div>
+      </div>
+    </section>
+
+    <section id="history" class="section">
+      <div class="panel">
+        <h2>Lịch sử mua hàng</h2>
+        <div class="list" id="historyList"></div>
+      </div>
+    </section>
+
+    <section id="guide" class="section">
+      <div class="panel">
+        <h2>Hướng dẫn cài</h2>
+        <div class="guide-grid">
+          <div class="guide-step">
+            <h3>Bước 1: Đăng nhập tài khoản</h3>
+            <ul>
+              <li>Vào mục Đăng nhập hoặc Đăng ký tài khoản mới.</li>
+              <li>Nếu chưa có tiền trong tài khoản, vào mục Nạp tiền để tạo yêu cầu nạp.</li>
+              <li>nạp tiền từ 1p đến 15p</li>
+            </ul>
+          </div>
+          <div class="guide-step">
+            <h3>Bước 2: Mua gói phù hợp</h3>
+            <ul>
+              <li>Vào mục Mua hàng để chọn sản phẩm cần dùng.</li>
+              <li>Thêm sản phẩm vào giỏ hàng.</li>
+              <li>Kiểm tra lại số lượng rồi bấm Thanh toán.</li>
+            </ul>
+          </div>
+          <div class="guide-step">
+            <h3>Bước 3: Nhận key hoặc thông tin sử dụng</h3>
+            <ul>
+              <li>Sau khi thanh toán thành công, key sẽ hiện trong mục Đơn hàng.</li>
+              <li>Một số gói đặc biệt sẽ hiện ghi chú liên hệ admin để nhận cấu hình.</li>
+              <li>Bạn cũng có thể xem lại trong mục Lịch sử mua hàng.</li>
+            </ul>
+          </div>
+          <div class="guide-step">
+            <h3>Bước 4: Cài đặt trên máy</h3>
+            <ul>
+              <li>Tải file cài đặt hoặc file cấu hình từ admin.</li>
+              <li>Nhập key đã nhận vào phần mềm hoặc hệ thống.</li>
+              <li>Nếu gặp lỗi, vào mục Liên hệ để được hỗ trợ.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="videos" class="section">
+      <div class="panel">
+        <h2>Video cài đặt</h2>
+        <div class="video-grid">
+          <div class="video-item">
+            <h3>Video hướng dẫn cài đặt cơ bản</h3>
+            <div class="muted">Bạn thay link YouTube này bằng video thật của bạn.</div>
+            <iframe class="video-frame" src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Video cài đặt 1" allowfullscreen></iframe>
+          </div>
+          <div class="video-item">
+            <h3>Video hướng dẫn nhập key và sử dụng</h3>
+            <div class="muted">Có thể thay bằng video TikTok, YouTube hoặc link khác.</div>
+            <iframe class="video-frame" src="https://www.youtube.com/embed/ysz5S6PUM-U" title="Video cài đặt 2" allowfullscreen></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="profile" class="section">
+      <div class="grid-admin">
+        <div class="panel"><h2>Thông tin tài khoản</h2><div id="profileInfo"></div></div>
+        <div class="panel"><h2>Tóm tắt tài khoản</h2><div id="profileSummary"></div></div>
+      </div>
+    </section>
+
+    <section id="login" class="section">
+      <div class="panel" style="max-width:520px;margin:0 auto">
+        <h2>Đăng nhập</h2>
+    
+        <form onsubmit="login(event)">
+          <input id="loginUsername" placeholder="Tên đăng nhập">
+          <input id="loginPassword" type="password" placeholder="Mật khẩu">
+          <button class="btn btn-primary" type="submit">Đăng nhập</button>
+        </form>
+      </div>
+    </section>
+
+    <section id="register" class="section">
+      <div class="panel" style="max-width:520px;margin:0 auto">
+        <h2>Tạo tài khoản</h2>
+        <form onsubmit="register(event)">
+          <input id="registerUsername" placeholder="Tên đăng nhập">
+          <input id="registerPassword" type="password" placeholder="Mật khẩu">
+          <input id="registerConfirm" type="password" placeholder="Nhập lại mật khẩu">
+          <button class="btn btn-primary" type="submit">Đăng ký</button>
+        </form>
+      </div>
+    </section>
+
+    <section id="contact" class="section">
+      <div class="contact-grid">
+        <div class="panel">
+          <h2>Liên hệ</h2>
+          <p>Admin: <b>vuquockhanh</b></p>
+          <p>Zalo: <b>0907574776</b></p>
+          <p>Email: <b>namvu.200363</b></p>
+          <p>Hỗ trợ: <b>08:00 - 22:00</b></p>
+        </div>
+        <div class="panel">
+          <h2>Gửi liên hệ</h2>
+          <form onsubmit="sendContact(event)">
+            <input id="contactName" placeholder="Tên của bạn">
+            <input id="contactEmail" placeholder="Email">
+            <textarea id="contactMessage" rows="5" placeholder="Nội dung cần hỗ trợ"></textarea>
+            <button class="btn btn-primary" type="submit">Gửi liên hệ</button>
+          </form>
+        </div>
+      </div>
+    </section>
+    <section id="admin" class="section">
+      <div id="adminContent"></div>
+    </section>
+  </main>
+
+  <script>
+    const STORAGE = {
+      users: 'vqk_html_users_v3',
+      session: 'vqk_html_session_v3',
+      products: 'vqk_html_products_v3',
+      orders: 'vqk_html_orders_v3',
+      deposits: 'vqk_html_deposits_v3',
+      history: 'vqk_html_history_v3'
+    };
+
+    const defaultProducts = [
+      { id:'p1', category:'iOS', name:'Fluorite iOS 31 ngày', duration:'31 ngày', price:450000, badge:'Premium', description:'Gói bản quyền cao cấp cho ứng dụng số trên iOS.' },
+      { id:'p2', category:'iOS', name:'Fluorite iOS 7 ngày', duration:'7 ngày', price:260000, badge:'Hot', description:'Gói ngắn hạn cho người dùng cần trải nghiệm nhanh.' },
+      { id:'p3', category:'iOS', name:'Fluorite iOS 1 ngày', duration:'1 ngày', price:100000, badge:'Trial', description:'Gói dùng nhanh trong ngày cho nhu cầu ngắn hạn.' },
+      { id:'p4', category:'Desktop', name:'Key Desktop Mod 15 ngày', duration:'15 ngày', price:100000, badge:'Pro', description:'License desktop hợp pháp cho khách dùng thường xuyên.' },
+      { id:'p5', category:'Desktop', name:'Key Desktop PC 30 ngày', duration:'30 ngày', price:180000, badge:'PC', description:'Bản quyền desktop PC thời hạn 30 ngày.' },
+      { id:'p6', category:'Android', name:'Drip APK Mod 30 ngày', duration:'30 ngày', price:200000, badge:'Android', description:'Gói license Android đầy đủ theo tháng.' },
+      { id:'p7', category:'Root', name:'Drip Client Root 30 ngày', duration:'30 ngày', price:300000, badge:'Root', description:'Phiên bản client nâng cao có thời hạn 30 ngày.' },
+      { id:'p8', category:'Tools', name:'XTFF 30 ngày', duration:'30 ngày', price:200000, badge:'Tool', description:'Gói tiện ích số cho người dùng dài hạn.' },
+      { id:'p9', category:'Tools', name:'Stricks BR 30 ngày', duration:'30 ngày', price:200000, badge:'Best Seller', description:'Gói dịch vụ số ổn định cho người dùng tháng.' },
+      { id:'p10', category:'Premium', name:'LK Team 30 ngày', duration:'30 ngày', price:300000, badge:'Team', description:'Gói sử dụng nhóm nhỏ với hỗ trợ ưu tiên.' },
+      { id:'p11', category:'System', name:'Code môi trường ảo 30 ngày', duration:'30 ngày', price:200000, badge:'System', description:'Sau khi mua, hệ thống sẽ báo liên hệ admin để nhận cấu hình máy.' }
+    ];
+
+    let users = load(STORAGE.users, []);
+    let session = load(STORAGE.session, null);
+    let products = load(STORAGE.products, defaultProducts);
+    let orders = load(STORAGE.orders, []);
+    let deposits = load(STORAGE.deposits, []);
+    let histories = load(STORAGE.history, []);
+    let cart = [];
+
+    if (!users.find(u => u.username === 'vuquockhanh')) {
+      users.push({ id: uid('U'), username: 'vuquockhanh', password: 'khanh3082006', role: 'admin', balance: 0, createdAt: nowVN() });
+      save(STORAGE.users, users);
+    }
+
+    function load(key, fallback){ try { const raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : fallback; } catch { return fallback; } }
+    function save(key, value){ localStorage.setItem(key, JSON.stringify(value)); }
+    function uid(prefix){ return prefix + Math.random().toString(36).slice(2,8).toUpperCase() + Date.now().toString().slice(-4); }
+    function nowVN(){ return new Date().toLocaleString('vi-VN'); }
+    function money(n){ return Number(n||0).toLocaleString('vi-VN') + 'đ'; }
+    function keygen(){ const chars='ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; const part=()=>Array.from({length:5},()=>chars[Math.floor(Math.random()*chars.length)]).join(''); return `${part()}-${part()}-${part()}-${part()}`; }
+    function currentUser(){ return users.find(u => u.id === session?.userId) || null; }
+    function adminMode(){ return currentUser() && currentUser().role === 'admin'; }
+
+    function showNotice(text){
+      const box=document.getElementById('notice');
+      box.innerText=text; box.style.display='block';
+      clearTimeout(window.noticeTimer); window.noticeTimer=setTimeout(()=>box.style.display='none',3200);
+    }
+
+    function menuItems(){
+      const user = currentUser();
+      const items = [
+        ['home','Trang chủ'], ['shop','Mua hàng'], ['cart','Giỏ hàng'], ['wallet','Nạp tiền'],
+        ['orders','Đơn hàng'], ['history','Lịch sử mua hàng'], ['guide','Hướng dẫn cài'], ['videos','Video cài đặt'], ['contact','Liên hệ']
+      ];
+      if(!user){ items.push(['login','Đăng nhập']); items.push(['register','Đăng ký']); }
+      else { items.push(['profile','Tài khoản']); if(user.role==='admin') items.push(['admin','Quản trị']); items.push(['logout','Đăng xuất']); }
+      return items;
+    }
+
+    function renderMenu(active='home'){
+      const menu=document.getElementById('menu'); menu.innerHTML='';
+      menuItems().forEach(([id,label])=>{
+        const btn=document.createElement('button'); btn.textContent=label;
+        if(id===active) btn.classList.add('active');
+        btn.onclick=()=> id==='logout' ? logout() : showSection(id);
+        menu.appendChild(btn);
+      });
+    }
+
+    function showSection(id){
+      document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      renderMenu(id); renderAll();
+    }
+
+    function updateUserBox(){
+      const user=currentUser();
+      document.getElementById('userInfoTop').innerText = user ? `Xin chào, ${user.username}` : 'Chưa đăng nhập';
+      document.getElementById('userInfoMoney').innerText = 'Số dư: ' + money(user ? user.balance : 0);
+      document.getElementById('transferContent').innerText = 'NAPTIEN ' + (user ? user.username : 'TEN_TAI_KHOAN');
+    }
+
+    function renderStats(){
+      document.getElementById('statProducts').innerText=products.length;
+      document.getElementById('statUsers').innerText=users.length;
+      document.getElementById('statOrders').innerText=orders.length;
+      document.getElementById('statDeposits').innerText=deposits.length;
+    }
+
+    function renderCategoryFilter(){
+      const select=document.getElementById('categoryFilter');
+      const old=select.value || 'all';
+      const categories=['all', ...new Set(products.map(p=>p.category))];
+      select.innerHTML=categories.map(c=>`<option value="${c}">${c==='all'?'Tất cả danh mục':c}</option>`).join('');
+      select.value=categories.includes(old)?old:'all';
+    }
+
+    function renderProducts(){
+      renderCategoryFilter();
+      const key=(document.getElementById('searchInput').value || '').toLowerCase();
+      const cat=document.getElementById('categoryFilter').value;
+      const list=document.getElementById('productsList');
+      const filtered=products.filter(p=>{
+        const okKey=!key || `${p.name} ${p.category} ${p.description}`.toLowerCase().includes(key);
+        const okCat=cat==='all' || p.category===cat;
+        return okKey && okCat;
+      });
+      list.innerHTML = filtered.length ? filtered.map(p=>`
+        <div class="product-card">
+          <span class="badge">${p.badge}</span>
+          <h3>${p.name}</h3>
+          <p>${p.description}</p>
+          <div class="duration">Thời hạn: ${p.duration}</div>
+          <div class="price">${money(p.price)}</div>
+          <button class="btn btn-primary" onclick="addToCart('${p.id}')">Thêm vào giỏ</button>
+        </div>
+      `).join('') : '<div class="empty">Không tìm thấy sản phẩm phù hợp.</div>';
+    }
+
+    function addToCart(id){
+      const p=products.find(x=>x.id===id); if(!p) return;
+      const found=cart.find(x=>x.id===id); if(found) found.qty += 1; else cart.push({...p, qty:1});
+      renderCart(); showNotice('Đã thêm ' + p.name + ' vào giỏ hàng.');
+    }
+
+    function changeQty(id,delta){
+      const item=cart.find(x=>x.id===id); if(!item) return;
+      item.qty += delta; if(item.qty<=0) cart=cart.filter(x=>x.id!==id); renderCart();
+    }
+
+    function removeCart(id){ cart=cart.filter(x=>x.id!==id); renderCart(); }
+
+    function renderCart(){
+      const total=cart.reduce((s,x)=>s+x.price*x.qty,0);
+      document.getElementById('cartTotal').innerText=money(total);
+      const html = cart.length ? cart.map(item=>`
+        <div class="cart-item">
+          <b>${item.name}</b>
+          <div class="muted">${money(item.price)} / gói</div>
+          <div class="qty-box">
+            <button onclick="changeQty('${item.id}',-1)">-</button>
+            <span>${item.qty}</span>
+            <button onclick="changeQty('${item.id}',1)">+</button>
+            <button onclick="removeCart('${item.id}')">x</button>
+          </div>
+        </div>
+      `).join('') : '<div class="empty">Giỏ hàng đang trống.</div>';
+      document.getElementById('cartQuickList').innerHTML=html;
+      document.getElementById('cartPageList').innerHTML = html + `
+        <div class="highlight" style="margin-top:16px">
+          <div class="muted">Tổng cộng</div>
+          <div class="price">${money(total)}</div>
+          <div class="row">
+            <div><button class="btn btn-dark" style="width:100%" onclick="showSection('shop')">Mua thêm</button></div>
+            <div><button class="btn btn-green" style="width:100%" onclick="checkout()">Thanh toán</button></div>
+          </div>
+        </div>
+      `;
+    }
+
+    function register(e){
+      e.preventDefault();
+      const username=document.getElementById('registerUsername').value.trim();
+      const password=document.getElementById('registerPassword').value.trim();
+      const confirm=document.getElementById('registerConfirm').value.trim();
+      if(!username || !password || !confirm) return showNotice('Vui lòng nhập đầy đủ thông tin.');
+      if(password !== confirm) return showNotice('Mật khẩu nhập lại chưa khớp.');
+      if(users.find(u=>u.username.toLowerCase()===username.toLowerCase())) return showNotice('Tên đăng nhập đã tồn tại.');
+      const user={id:uid('U'), username, password, role:'user', balance:0, createdAt:nowVN()};
+      users.push(user); save(STORAGE.users, users); session={userId:user.id}; save(STORAGE.session, session);
+      e.target.reset(); showNotice('Tạo tài khoản thành công.'); showSection('shop');
+    }
+
+    function login(e){
+      e.preventDefault();
+      const username=document.getElementById('loginUsername').value.trim();
+      const password=document.getElementById('loginPassword').value.trim();
+      const user=users.find(u=>u.username===username && u.password===password);
+      if(!user) return showNotice('Sai tài khoản hoặc mật khẩu.');
+      session={userId:user.id}; save(STORAGE.session, session); e.target.reset(); showNotice('Đăng nhập thành công.'); showSection(user.role==='admin'?'admin':'shop');
+    }
+
+    function logout(){ session=null; save(STORAGE.session, session); cart=[]; showNotice('Đã đăng xuất.'); showSection('home'); }
+
+    function createDeposit(e){
+      e.preventDefault();
+      const user=currentUser(); if(!user) return showNotice('Bạn cần đăng nhập trước khi nạp tiền.');
+      const amount=Number(document.getElementById('depositAmount').value || 0);
+      const note=document.getElementById('depositNote').value.trim() || ('NAPTIEN ' + user.username);
+      if(amount<10000) return showNotice('Số tiền nạp tối thiểu là 10.000đ.');
+      deposits.unshift({id:uid('NAP'), userId:user.id, username:user.username, amount, note, status:'pending', createdAt:nowVN()});
+      save(STORAGE.deposits, deposits); e.target.reset(); document.getElementById('depositAmount').value=50000;
+      showNotice('Đã tạo yêu cầu nạp tiền.'); renderDeposits(); renderStats(); renderAdmin();
+    }
+
+    function renderDeposits(){
+      const user=currentUser(); const list=document.getElementById('myDepositsList');
+      if(!user){ list.innerHTML='<div class="empty">Vui lòng đăng nhập để xem lịch sử nạp tiền.</div>'; return; }
+      const mine=deposits.filter(d=>d.userId===user.id);
+      list.innerHTML = mine.length ? mine.map(d=>`
+        <div class="deposit-item">
+          <b>${money(d.amount)}</b>
+          <div class="muted">${d.createdAt}</div>
+          <div class="status ${d.status==='approved'?'success':d.status==='rejected'?'danger':'warning'}">${d.status}</div>
+        </div>
+      `).join('') : '<div class="empty">Chưa có yêu cầu nạp nào.</div>';
+    }
+
+    function checkout(){
+      const user=currentUser();
+      if(!user) return showNotice('Bạn cần đăng nhập trước khi thanh toán.');
+      if(!cart.length) return showNotice('Giỏ hàng đang trống.');
+      const total=cart.reduce((s,x)=>s+x.price*x.qty,0);
+      if((user.balance||0) < total){ showNotice('Số dư không đủ, vui lòng nạp thêm tiền.'); return showSection('wallet'); }
+
+      cart.forEach(item=>{
+        const itemKeys=[]; for(let i=0;i<item.qty;i++) itemKeys.push(keygen());
+        const note = item.name.toLowerCase().includes('môi trường ảo') ? 'Mục này vui lòng liên hệ admin để nhận cấu hình máy.' : 'Hệ thống đã cấp key tự động.';
+        const order={ id:uid('DH'), userId:user.id, username:user.username, productName:item.name, qty:item.qty, totalPrice:item.price*item.qty, createdAt:nowVN(), keys:itemKeys, note };
+        orders.unshift(order);
+        histories.unshift({ id:uid('LS'), userId:user.id, productName:item.name, qty:item.qty, totalPrice:item.price*item.qty, createdAt:nowVN(), message:note });
+      });
+
+      user.balance -= total;
+      users = users.map(u=>u.id===user.id?user:u);
+      save(STORAGE.users, users); save(STORAGE.orders, orders); save(STORAGE.history, histories);
+      cart=[]; showNotice('Thanh toán thành công.');
+      renderCart(); renderOrders(); renderHistory(); renderStats(); updateUserBox(); renderAdmin(); showSection('orders');
+    }
+
+    function renderOrders(){
+      const user=currentUser(); const list=document.getElementById('ordersList');
+      if(!user){ list.innerHTML='<div class="empty">Vui lòng đăng nhập để xem đơn hàng.</div>'; return; }
+      const mine=orders.filter(o=>o.userId===user.id);
+      list.innerHTML = mine.length ? mine.map(o=>`
+        <div class="order-item">
+          <b>${o.productName}</b>
+          <div class="muted">Mã đơn: ${o.id} · ${o.createdAt}</div>
+          <div class="muted">Số lượng: ${o.qty} · Tổng: ${money(o.totalPrice)}</div>
+          <div class="status success">Đã thanh toán</div>
+          <div class="muted" style="margin-top:10px">${o.note}</div>
+          ${o.keys.map(k=>`<span class="key">${k}</span>`).join('')}
+        </div>
+      `).join('') : '<div class="empty">Bạn chưa có đơn hàng nào.</div>';
+    }
+
+    function renderHistory(){
+      const user=currentUser(); const list=document.getElementById('historyList');
+      if(!user){ list.innerHTML='<div class="empty">Vui lòng đăng nhập để xem lịch sử mua hàng.</div>'; return; }
+      const mine=histories.filter(h=>h.userId===user.id);
+      list.innerHTML = mine.length ? mine.map(h=>`
+        <div class="history-item">
+          <b>${h.productName}</b>
+          <div class="muted">${h.createdAt}</div>
+          <div class="muted">Số lượng: ${h.qty} · Tổng: ${money(h.totalPrice)}</div>
+          <div class="status success">Hoàn tất</div>
+          <div class="muted" style="margin-top:10px">${h.message}</div>
+        </div>
+      `).join('') : '<div class="empty">Chưa có lịch sử mua hàng.</div>';
+    }
+
+    function renderProfile(){
+      const user=currentUser();
+      document.getElementById('profileInfo').innerHTML = user ? `
+        <p><b>Tên đăng nhập:</b> ${user.username}</p>
+        <p><b>Vai trò:</b> ${user.role}</p>
+        <p><b>Số dư:</b> ${money(user.balance||0)}</p>
+        <p><b>Ngày tạo:</b> ${user.createdAt}</p>
+      ` : '<div class="empty">Vui lòng đăng nhập.</div>';
+      document.getElementById('profileSummary').innerHTML = user ? `
+        <div class="table-like">
+          <div class="highlight"><div class="muted">Số đơn hàng</div><div class="price" style="margin:6px 0 0">${orders.filter(o=>o.userId===user.id).length}</div></div>
+          <div class="highlight"><div class="muted">Số lần mua</div><div class="price" style="margin:6px 0 0">${histories.filter(h=>h.userId===user.id).length}</div></div>
+          <div class="highlight"><div class="muted">Yêu cầu nạp</div><div class="price" style="margin:6px 0 0">${deposits.filter(d=>d.userId===user.id).length}</div></div>
+        </div>
+      ` : '<div class="empty">Không có dữ liệu.</div>';
+    }
+
+    function approveDeposit(id){
+      const dep=deposits.find(d=>d.id===id); if(!dep || dep.status!=='pending') return;
+      dep.status='approved'; const user=users.find(u=>u.id===dep.userId); if(user) user.balance=Number(user.balance||0)+Number(dep.amount);
+      save(STORAGE.deposits, deposits); save(STORAGE.users, users);
+      showNotice('Đã duyệt nạp tiền cho ' + dep.username); renderAdmin(); renderDeposits(); updateUserBox(); renderStats();
+    }
+
+    function rejectDeposit(id){
+      const dep=deposits.find(d=>d.id===id); if(!dep || dep.status!=='pending') return;
+      dep.status='rejected'; save(STORAGE.deposits, deposits); showNotice('Đã từ chối yêu cầu nạp tiền.'); renderAdmin(); renderDeposits();
+    }
+
+    function addProduct(e){
+      e.preventDefault();
+      const name=document.getElementById('adminName').value.trim();
+      const category=document.getElementById('adminCategory').value.trim();
+      const duration=document.getElementById('adminDuration').value.trim();
+      const price=Number(document.getElementById('adminPrice').value || 0);
+      const badge=document.getElementById('adminBadge').value.trim() || 'Mới';
+      const description=document.getElementById('adminDescription').value.trim();
+      if(!name || !category || !duration || !price) return showNotice('Nhập đầy đủ thông tin sản phẩm.');
+      products.unshift({id:uid('P'), name, category, duration, price, badge, description});
+      save(STORAGE.products, products); e.target.reset(); showNotice('Đã thêm sản phẩm mới.'); renderProducts(); renderAdmin(); renderStats();
+    }
+
+    function deleteProduct(id){ products=products.filter(p=>p.id!==id); save(STORAGE.products, products); showNotice('Đã xóa sản phẩm.'); renderProducts(); renderAdmin(); renderStats(); }
+
+    function renderAdmin(){
+      const box=document.getElementById('adminContent');
+      if(!adminMode()){
+        box.innerHTML='<div class="panel"><div class="empty">Bạn cần đăng nhập bằng tài khoản admin để vào trang này.</div></div>';
+        return;
+      }
+      box.innerHTML=`
+        <div class="stats" style="margin-bottom:20px">
+          <div class="card stat"><div class="label">Doanh thu</div><div class="value">${money(orders.reduce((s,o)=>s+o.totalPrice,0))}</div></div>
+          <div class="card stat"><div class="label">Đơn hàng</div><div class="value">${orders.length}</div></div>
+          <div class="card stat"><div class="label">Người dùng</div><div class="value">${users.filter(u=>u.role==='user').length}</div></div>
+          <div class="card stat"><div class="label">Nạp chờ duyệt</div><div class="value">${deposits.filter(d=>d.status==='pending').length}</div></div>
+        </div>
+        <div class="grid-admin">
+          <div class="panel">
+            <h2>Thêm sản phẩm</h2>
+            <form onsubmit="addProduct(event)">
+              <input id="adminName" placeholder="Tên sản phẩm">
+              <div class="row">
+                <div><input id="adminCategory" placeholder="Danh mục"></div>
+                <div><input id="adminDuration" placeholder="Thời hạn"></div>
+              </div>
+              <div class="row">
+                <div><input id="adminPrice" type="number" placeholder="Giá"></div>
+                <div><input id="adminBadge" value="Mới" placeholder="Nhãn"></div>
+              </div>
+              <textarea id="adminDescription" rows="4" placeholder="Mô tả sản phẩm"></textarea>
+              <button class="btn btn-primary" type="submit">Thêm sản phẩm</button>
+            </form>
+          </div>
+          <div class="panel">
+            <h2>Yêu cầu nạp tiền</h2>
+            <div class="list">
+              ${deposits.length ? deposits.map(d=>`
+                <div class="admin-item">
+                  <b>${d.username}</b>
+                  <div class="muted">${money(d.amount)} · ${d.createdAt}</div>
+                  <div class="muted">${d.note}</div>
+                  <div class="status ${d.status==='approved'?'success':d.status==='rejected'?'danger':'warning'}">${d.status}</div>
+                  ${d.status==='pending' ? `
+                    <div class="row" style="margin-top:12px">
+                      <div><button class="btn btn-green" style="width:100%" onclick="approveDeposit('${d.id}')">Duyệt</button></div>
+                      <div><button class="btn btn-danger" style="width:100%" onclick="rejectDeposit('${d.id}')">Từ chối</button></div>
+                    </div>
+                  ` : ''}
+                </div>
+              `).join('') : '<div class="empty">Chưa có yêu cầu nào.</div>'}
+            </div>
+          </div>
+        </div>
+        <div class="panel" style="margin-top:20px">
+          <h2>Danh sách sản phẩm</h2>
+          <div class="list">
+            ${products.map(p=>`
+              <div class="admin-item">
+                <b>${p.name}</b>
+                <div class="muted">${p.category} · ${p.duration} · ${money(p.price)}</div>
+                <div class="muted">${p.description || ''}</div>
+                <button class="btn btn-danger" style="margin-top:12px" onclick="deleteProduct('${p.id}')">Xóa</button>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function sendContact(e){ const name=(document.getElementById('contactName').value || 'Khách').trim(); e.preventDefault(); e.target.reset(); showNotice('Đã ghi nhận liên hệ từ ' + name + '.'); }
+
+    function renderAll(){ updateUserBox(); renderStats(); renderProducts(); renderCart(); renderDeposits(); renderOrders(); renderHistory(); renderProfile(); renderAdmin(); }
+
+    renderMenu('home');
+    renderAll();
+  </script>
+</body>
+</html>
